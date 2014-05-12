@@ -122,7 +122,7 @@ So apps can start by asking for read access only then ask for write access later
 
 Apps therefore must always call /api2/current_user.json to check permissions.
 
-Note each user only has one user_token and user_secret per app. So if a user installs the same app 3 times, they all use the same token. So if one app asks and obtains better permissions, the other 2 apps will have that permission to.
+Note each user only has one user_token and user_secret per app. So if a user installs the same app 3 times (eg Android phone, Android Tablet, A CLI script), they all use the same token. So if one app asks and obtains better permissions, the other 2 apps will have that permission to.
 
 ## Rollout
 
