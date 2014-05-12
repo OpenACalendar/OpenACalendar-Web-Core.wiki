@@ -1,0 +1,94 @@
+API2 will be full read/write, with apps and users granting permissions.
+
+I'm trying to make the workflow as compatible with OAuth2 as much as possible, but it's a difficult spec to read.
+
+Here's temp Docs for what we have. Please comment. When released, real docs will be at http://docs.openacalendar.org/
+
+## Notes
+
+All tokens are random alphanumeric strings that could be between 1 or 255 chars long.
+
+HTTPS should be used if possible. If the site doesn't have SSL installed then that's a security risk, but if so then the normal web login form is over HTTP to so whatever.
+
+Passing variables can be GET or POST
+
+## Apps
+
+Create App, get app_token and app_secret.
+
+Set permissions app can ask for.
+
+* is_write_user_actions  - write that user is attending events, write to users curated lists
+* is_write_user_profile  - write to user profile and account details.
+* is_write_calendar - write to events, groups, etc
+
+## Get Request Token
+
+Call /api2/request_token.json
+
+pass:
+
+ * app_token
+ * app_secret
+
+One of:
+
+ * callback_json_url - URL to send JSON back to.
+ * callback_display - boolean, "true". If set, the Access Token will just be shown on screen. Use for CLI scripts that say "Go to this URL, Get an Access Code, Paste it here!"
+ * callback_javascript - boolean, "true". If set, Javascript interfaces will be called. This is used for Android apps that can place a WebView on a page and detect JS calls - your app can pick up and continue as soon as a Access Code is granted.
+
+If you set more than, it will be random what happens and that's your fault.
+
+Get as JSON:
+
+ * request_token
+
+## Redirect User to get user permission
+
+Redirect User to /api2/login.html
+
+Pass:
+
+ * app_token
+ * request_token
+
+If callback_json_url is set, get back JSON with
+
+ * access_token
+
+If callback_display is set, access_token will just be shown to user.
+
+If callback_javascript is set, then
+
+* OpenACalendar.accessGranted(access_token) is called
+* OpenACalendar.accessDenied() is called
+
+## Exchange Access Token for User Token
+
+Call /api2/user_token.json
+
+Pass:
+
+ * app_token
+ * app_secret
+ * access_token
+
+Get back
+
+ * user_token
+ * user_secret
+
+## Making your request
+
+Call /api2/current_user.json
+
+Pass
+
+ * app_token
+ * user_token
+ * user_secret
+
+Get back
+
+ * user object, with details
+ * token object, listing permissions granted
