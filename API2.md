@@ -10,7 +10,9 @@ All tokens are random alphanumeric strings that could be between 1 or 255 chars 
 
 HTTPS should be used if possible. If the site doesn't have SSL installed then that's a security risk, but if so then the normal web login form is over HTTP to so whatever.
 
-Passing variables can be GET or POST
+Passing variables can be GET or POST.
+
+At the moment, all responses are JSON as denoted by .json at the end of URLS. We may add .xml and where applicable, .atom, .rss or .ical/.ics later. We may also provide URLs with nothing at the end, in which case the server will use the Accept header to decide what to send back.
 
 ## Apps
 
@@ -38,6 +40,10 @@ One of:
  * callback_javascript - boolean, "true". If set, Javascript interfaces will be called. This is used for Android apps that can place a WebView on a page and detect JS calls - your app can pick up and continue as soon as a Access Code is granted.
 
 If you set more than, it will be random what happens and that's your fault.
+
+Optional
+
+ * permissions - comma separated list of permissions to ask for. If you try to ask for a permission that your app doesn't have, it will be ignored.
 
 Get as JSON:
 
@@ -78,7 +84,7 @@ Get back
  * user_token
  * user_secret
 
-## Making your request
+## Making your first request to check your access
 
 Call /api2/current_user.json
 
@@ -92,3 +98,38 @@ Get back
 
  * user object, with details
  * token object, listing permissions granted
+
+## Making requests in general
+
+Call /api2/ ....
+
+Pass
+
+ * app_token
+ * user_token
+ * user_secret
+
+For certain read calls, you can also pass
+
+ * app_token
+ * app_secret
+
+## Permissions Escalation
+
+You can set which permissions to ask for, and users will be able to edit permissions given. User can revoke permissions later.
+
+So apps can start by asking for read access only then ask for write access later. Or they may ask for write access but get read access only. Or they may start with write access but then be bumped down to read access only later.
+
+Apps therefore must always call /api2/current_user.json to check permissions.
+
+Note each user only has one user_token and user_secret per app. So if a user installs the same app 3 times, they all use the same token. So if one app asks and obtains better permissions, the other 2 apps will have that permission to.
+
+## Rollout
+
+This will be in Version 1.2 of the Software.
+
+In Version 1.2, only sys admins will be able to create apps.
+
+People will have to talk to me to get apps on http://opentechcalendar.co.uk/ and http://hasacalendar.co.uk/ and I will be incredibly wary of allowing is_write_calendar apps.
+
+A full interface where users can make there own apps will come in 1.3 or later.
