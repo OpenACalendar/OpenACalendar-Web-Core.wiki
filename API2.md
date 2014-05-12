@@ -133,10 +133,8 @@ A sys admin or app owner will be able to regenerate all user_token and user_secr
 
 ## Rollout
 
-As much as possible will be in Version 1.2 of the Software. (Some minor details may come later)
+As much as possible will be in Version 1.2 of the Software. (Some minor details may come later).
 
-In Version 1.2, only sys admins will be able to create apps.
+In 1.2, it will be considered "Beta" and subject to change, tho we will do our best to avoid any backwards compatibility breaks. Version 1.3 will consider it "Stable" and "locked".
 
-People will have to talk to me to get apps on http://opentechcalendar.co.uk/ and http://hasacalendar.co.uk/ and I will be incredibly wary of allowing is_write_calendar apps.
-
-A full interface where users can make there own apps will come in 1.3 or later.
+In Version 1.2, only sys admins will be able to create apps. People will have to talk to me to get apps on http://opentechcalendar.co.uk/ and http://hasacalendar.co.uk/ and I will be incredibly wary of allowing is_write_calendar apps. A full interface where users can make there own apps will come in 1.3 or later.
