@@ -47,7 +47,7 @@ pass:
 
 One of:
 
- * callback_json_url - URL to send JSON back to.
+ * callback_url - URL to send user back to.
  * callback_display - boolean, "true". If set, the Access Token will just be shown on screen. Use for CLI scripts that say "Go to this URL, Get an Access Code, Paste it here!"
  * callback_javascript - boolean, "true". If set, Javascript interfaces will be called. This is used for Android apps that can place a WebView on a page and detect JS calls - your app can pick up and continue as soon as a Access Code is granted.
 
@@ -71,7 +71,7 @@ Pass:
  * app_token
  * request_token
 
-If callback_json_url is set, get back JSON with
+If callback_url is set, users web browser is redirected to this url with the GET param:
 
  * access_token
 
