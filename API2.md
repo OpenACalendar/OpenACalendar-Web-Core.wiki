@@ -24,6 +24,18 @@ Set permissions app can ask for.
 * is_write_user_profile  - write to user profile and account details.
 * is_write_calendar - write to events, groups, etc
 
+
+## Permissions Escalation
+
+You can set which permissions to ask for, and users will be able to edit permissions given. User can revoke permissions later.
+
+So apps can start by asking for read access only then ask for write access later. Or they may ask for write access but get read access only. Or they may start with write access but then be bumped down to read access only later.
+
+Apps therefore must always call /api2/current_user.json to check permissions.
+
+Note each user only has one user_token and user_secret per app. So if a user installs the same app 3 times (eg Android phone, Android Tablet, A CLI script), they all use the same token. So if one app asks and obtains better permissions, the other 2 apps will have that permission to.
+
+
 ## Get Request Token
 
 Call /api2/request_token.json
@@ -113,16 +125,6 @@ For certain read calls, you can also pass
 
  * app_token
  * app_secret
-
-## Permissions Escalation
-
-You can set which permissions to ask for, and users will be able to edit permissions given. User can revoke permissions later.
-
-So apps can start by asking for read access only then ask for write access later. Or they may ask for write access but get read access only. Or they may start with write access but then be bumped down to read access only later.
-
-Apps therefore must always call /api2/current_user.json to check permissions.
-
-Note each user only has one user_token and user_secret per app. So if a user installs the same app 3 times (eg Android phone, Android Tablet, A CLI script), they all use the same token. So if one app asks and obtains better permissions, the other 2 apps will have that permission to.
 
 ## Rollout
 
