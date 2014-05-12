@@ -127,6 +127,10 @@ For certain read calls, you can also pass
  * app_token
  * app_secret
 
+## Security Options
+
+A sys admin or app owner will be able to regenerate all user_token and user_secret for that app. This won't change any permissions users has granted, but will mean that all installs of the app have to re-authenticate.
+
 ## Rollout
 
 As much as possible will be in Version 1.2 of the Software. (Some minor details may come later)
