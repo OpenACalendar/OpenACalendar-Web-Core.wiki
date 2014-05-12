@@ -51,7 +51,7 @@ Get as JSON:
 
 ## Redirect User to get user permission
 
-Redirect User to /api2/login.html
+Redirect User in their own web browser to /api2/login.html
 
 Pass:
 
