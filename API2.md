@@ -2,7 +2,7 @@ API2 will be full read/write, with apps and users granting permissions.
 
 I'm trying to make the workflow as compatible with OAuth2 as much as possible, but it's a difficult spec to read.
 
-Here's temp Docs for what we have. Please comment. When released, real docs will be at http://docs.openacalendar.org/
+Here's temp Docs for what we have. Please comment - especially if there's something in OAuth 2 I've got wrong. When released, real docs will be at http://docs.openacalendar.org/
 
 ## Notes
 
