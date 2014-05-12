@@ -6,7 +6,7 @@ Here's temp Docs for what we have. Please comment - especially if there's someth
 
 ## Notes
 
-All tokens are random alphanumeric strings that could be between 1 or 255 chars long - the length is picked at random to increase the number of possibilities. Always allow for 255 chars long tokens in your app storage.
+All tokens are random alphanumeric strings that could be between 1 or 255 chars long - the length is picked at random to increase the number of possibilities. Always allow for 255 chars long tokens in your app.
 
 HTTPS should be used if possible. If the site doesn't have SSL installed then that's a security risk, but if so then the normal web login form is over HTTP to so whatever.
 
