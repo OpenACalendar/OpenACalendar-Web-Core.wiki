@@ -56,6 +56,7 @@ If you set more than 1, it will be random what happens and that's your fault.
 Optional
 
  * permissions - comma separated list of permissions to ask for. If you try to ask for a permission that your app doesn't have, it will be ignored.
+ * user_token & user_secret - You may already have Read access for a user, and be asking for write access. In this case you know which user you want back, and if you get back a different user that gets complicated. So pass these, and this request token will be for this user only.
 
 Get as JSON:
 
@@ -128,7 +129,7 @@ For certain read calls, you can also pass
 
 ## Rollout
 
-This will be in Version 1.2 of the Software.
+As much as possible will be in Version 1.2 of the Software. (Some minor details may come later)
 
 In Version 1.2, only sys admins will be able to create apps.
 
