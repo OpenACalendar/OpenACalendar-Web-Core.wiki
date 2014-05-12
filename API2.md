@@ -39,7 +39,7 @@ One of:
  * callback_display - boolean, "true". If set, the Access Token will just be shown on screen. Use for CLI scripts that say "Go to this URL, Get an Access Code, Paste it here!"
  * callback_javascript - boolean, "true". If set, Javascript interfaces will be called. This is used for Android apps that can place a WebView on a page and detect JS calls - your app can pick up and continue as soon as a Access Code is granted.
 
-If you set more than, it will be random what happens and that's your fault.
+If you set more than 1, it will be random what happens and that's your fault.
 
 Optional
 
