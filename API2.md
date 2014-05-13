@@ -62,6 +62,7 @@ Optional permissions to ask for. If you try to ask for a permission that your ap
 Optional
 
  * user_token & user_secret - You may already have Read access for a user, and be asking for write access. In this case you know which user you want back, and if you get back a different user that gets complicated. So pass these, and this request token will be for this user only.
+ * state - pass a alphanumeric string of up to 255 chars in length. This will be sent back later. Use this to mitigate against http://homakov.blogspot.co.uk/2012/07/saferweb-most-common-oauth2.html
 
 Get as JSON:
 
@@ -81,12 +82,13 @@ Here the user is asked to login then approve the app.
 If callback_url is set, users web browser is redirected to this url with the GET param:
 
  * access_token
+ * state
 
 If callback_display is set, access_token will just be shown to user.
 
 If callback_javascript is set, then
 
-* OpenACalendar.accessGranted(access_token) is called
+* OpenACalendar.accessGranted(access_token,state) is called
 * OpenACalendar.accessDenied() is called
 
 ## Exchange Access Token for User Token
