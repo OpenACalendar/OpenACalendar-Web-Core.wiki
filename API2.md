@@ -1,14 +1,16 @@
 API2 will be full read/write, with apps and users granting permissions.
 
-I'm trying to make the workflow as compatible with OAuth2 as much as possible, but it's a difficult spec to read.
+I wanted to make the workflow compatible with OAuth2, so people could use all the existing Client libraries, but I give up. There's bits I don't understand, and bits that seem optional but that massively increase security if done. I'm just going to write a workflow that is heavily inspired by OAuth2 but is locked down for security and has all the flexibility I want to be giving users and devs. If someone who really knows OAuth 2 is prepared to work with me, I'd happily still try to make compatibility.
 
-Here's temp Docs for what we have. Please comment - especially if there's something in OAuth 2 I've got wrong. When released, real docs will be at http://docs.openacalendar.org/
+Here's temp Docs for what we have. When released, real docs will be at http://docs.openacalendar.org/
+
+Please comment on this ...
 
 ## Notes
 
 All tokens are random alphanumeric strings that could be between 1 or 255 chars long - the length is picked at random to increase the number of possibilities. Always allow for 255 chars long tokens in your app.
 
-HTTPS should be used if possible. If the site doesn't have SSL installed then that's a security risk, but if so then the normal web login form is over HTTP to so whatever.
+HTTPS should be used if possible. If the site doesn't have SSL installed then that's a security risk, but if so then the normal web login form and session cookies are over HTTP so whatever.
 
 Passing variables can be GET or POST.
 
