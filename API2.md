@@ -88,6 +88,7 @@ Here the user is asked to login then approve the app.
 
 If callback_url is set, users web browser is redirected to this url with the GET param:
 
+ * request_token
  * access_token
  * state
 
