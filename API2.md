@@ -88,9 +88,10 @@ Here the user is asked to login then approve the app.
 
 If callback_url is set, users web browser is redirected to this url with the GET param:
 
- * request_token
  * access_token
  * state
+
+(Because this is a GET request, there is a limit to the size of the request. http://stackoverflow.com/questions/7724270/max-size-of-url-parameters-in-get Otherwise we would pass request_token to)
 
 If callback_display is set, access_token will just be shown to user.
 
@@ -107,6 +108,7 @@ Pass:
 
  * app_token
  * app_secret
+ * request_token
  * access_token
 
 Get back
