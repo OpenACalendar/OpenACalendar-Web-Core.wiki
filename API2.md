@@ -34,15 +34,17 @@ Set callback methods the app is allowed to use. Callback methods are explained m
 
 This stops stolen app credentials being used to widely. For example, in an Android app the app_token and app_secret must be in the app and an attacker could extract them. But if this app is configured for is_callback_javascript only and not is_callback_url, the attacker can't use those tokens in a web service.
 
+* allowed_callback_urls - text field, list them separated by new lines. The start of the callback URL specified later must match one of these. eg If you set allowed_callback_urls to http://myserver.com/callback then http://myserver.com/callback/user/348 will pass but http://www.myserver.com/callback/user/348 will fail
+
 ## Permissions Escalation
 
 You can set which permissions to ask for, and users will be able to edit permissions given. User can revoke permissions later.
 
-So apps can start by asking for read access only then ask for write access later. Or they may ask for write access but get read access only. Or they may start with write access but then be bumped down to read access only later.
+So apps can start by asking for read access only then ask for write access later (by repeating the same process with a different scope parameter). Or they may ask for write access but get read access only. Or they may start with write access but then be bumped down to read access only later.
 
 Apps therefore must always call /api2/current_user.json to check permissions.
 
-Note each user only has one user_token and user_secret per app. So if a user installs the same app 3 times (eg Android phone, Android Tablet, A CLI script), they all use the same token. So if one app asks and obtains better permissions, the other 2 apps will have that permission to.
+Note each user grants permissions once per app. So if a user installs the same app twice (eg Android phone and Android Tablet), they all use the permissions. So if one app asks for and obtains better permissions, the other app will have that permission to.
 
 
 ## Get Request Token
@@ -64,9 +66,10 @@ If you request a method your app is not allowed to use, it will be ignored. If y
 
 Optional permissions to ask for. If you try to ask for a permission that your app doesn't have, it will be ignored.
 
- * permission_write_user_actions - boolean, "true".
- * permission_write_user_profile - boolean, "true".
- * permission_write_calendar - boolean, "true".
+ * scope - comma separated list of 
+   * permission_write_user_actions
+   * permission_write_user_profile
+   * permission_write_calendar
 
 Optional
 
