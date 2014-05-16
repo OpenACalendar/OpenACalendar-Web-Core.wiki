@@ -49,6 +49,8 @@ Note each user grants permissions once per app. So if a user installs the same a
 
 ## Get Request Token
 
+This is called in the app direct to the API, so the user can't see this.
+
 Call /api2/request_token.json
 
 pass:
@@ -66,7 +68,7 @@ If you request a method your app is not allowed to use, it will be ignored. If y
 
 Optional permissions to ask for. If you try to ask for a permission that your app doesn't have, it will be ignored.
 
- * scope - comma separated list of 
+ * scope - comma or space separated list of 
    * permission_write_user_actions
    * permission_write_user_profile
    * permission_write_calendar
@@ -93,19 +95,21 @@ Here the user is asked to login then approve the app.
 
 If callback_url is set, users web browser is redirected to this url with the GET param:
 
- * access_token
+ * authorisation_token
  * state
 
 (Because this is a GET request, there is a limit to the size of the request. http://stackoverflow.com/questions/7724270/max-size-of-url-parameters-in-get Otherwise we would pass request_token to)
 
-If callback_display is set, access_token will just be shown to user.
+If callback_display is set, authorisation_token will just be shown to user.
 
 If callback_javascript is set, then
 
-* OpenACalendar.accessGranted(access_token,state) is called
+* OpenACalendar.accessGranted(authorisation_token,state) is called
 * OpenACalendar.accessDenied() is called
 
-## Exchange Access Token for User Token
+## Exchange Authorisation Token for User Token
+
+This is called in the app direct to the API, so the user can't see this.
 
 Call /api2/user_token.json
 
@@ -114,7 +118,7 @@ Pass:
  * app_token
  * app_secret
  * request_token
- * access_token
+ * authorisation_token
 
 Get back
 
