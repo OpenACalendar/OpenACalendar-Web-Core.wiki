@@ -138,7 +138,7 @@ Pass
 Get back
 
  * user object, with details
- * token object, listing permissions granted
+ * permissions object, listing permissions granted
 
 ## Making requests in general
 
