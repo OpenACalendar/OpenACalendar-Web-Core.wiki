@@ -23,7 +23,6 @@ Create App, get app_token and app_secret.
 Set permissions app can ask for.
 
 * is_write_user_actions  - write that user is attending events, write to users curated lists
-* is_write_user_profile  - write to user profile and account details.
 * is_write_calendar - write to events, groups, etc
 
 Set callback methods the app is allowed to use. Callback methods are explained more later.
@@ -70,7 +69,6 @@ Optional permissions to ask for. If you try to ask for a permission that your ap
 
  * scope - comma or space separated list of 
    * permission_write_user_actions
-   * permission_write_user_profile
    * permission_write_calendar
 
 Optional
