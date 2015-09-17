@@ -1,0 +1,9 @@
+
+    cd /tmp
+    git clone git@github.com:OpenACalendar/OpenACalendar-Web-Core.git OpenACalendar
+    cd OpenACalendar/
+    git checkout v1.5.1
+    php composer.phar install
+    yes | rm -R .git
+    cd ..
+    zip -r openacalendar-1.5.1.zip OpenACalendar/
